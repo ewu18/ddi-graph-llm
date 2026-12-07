@@ -161,6 +161,10 @@ ddi-graph-llm/
 - Lewis, P. et al. (2020). Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks. *NeurIPS*.
 - LangChain (2024). LangGraph. https://github.com/langchain-ai/langgraph
 
+## License
+
+Code is released under the MIT License; see `LICENSE`. The dataset is not redistributed here; download it from Kaggle as described above.
+
 ## Author
 
 Mingjun (Eddie) Wu — NYU CSCI-UA 480 Social Networking, Spring 2026
