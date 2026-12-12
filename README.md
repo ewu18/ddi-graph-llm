@@ -39,15 +39,6 @@ Place the downloaded CSV in `data/` as `drug_interactions.csv`.
 
 Subgraph rule: edge $(u,v)$ included if $u \in S$ **or** $v \in S$ (inclusive — reflects realistic specialty deployment).
 
-![Four graph scopes](data/viz_graph_4way_overview.png)
-*The four graph scopes. Red: liquid-cancer drugs; orange: solid-cancer drugs; blue: non-oncology drugs.*
-
-![Degree distributions across scopes](data/viz_degree_distributions.png)
-*Degree distributions. The full graph is dense; the specialty subgraphs are dominated by low-degree non-oncology endpoints.*
-
-![Interaction-type distribution across scopes](data/viz_label_distribution_comparison.png)
-*Interaction-type mix by scope. `adverse_effects` drops and `concentration` rises sharply in the oncology subgraphs, so the scope effect is partly confounded with label mix.*
-
 ## Methodology
 
 **Features (14 total):**
@@ -76,11 +67,6 @@ Subgraph rule: edge $(u,v)$ included if $u \in S$ **or** $v \in S$ (inclusive �
 
 Monotone in scope size — consistent with H₁.
 
-![RF macro-F1 with bootstrap CIs](data/viz_final_results_with_ci.png)
-
-![Bootstrap distributions of RF macro-F1](data/viz_bootstrap_distributions.png)
-*1,000-resample bootstrap distributions of macro-F1 per scope (black: observed; red dashed: 95% CI).*
-
 **Statistical tests on shared test pairs:**
 
 | Comparison           | Shared n | Δ pairwise acc. | p       | Sig.            |
@@ -107,8 +93,6 @@ Unlike RF, the GCN does **not** benefit from larger scope, and the non-monotonic
 
 The contrast between RF and GCN identifies the scope effect as **mechanism-specific** to models that consume explicit pairwise features. RF feature-importance ranking confirms: across every scope, **common neighbors and Jaccard similarity** are the two strongest predictors. Both encode neighborhood overlap, which is informative only when the surrounding network is dense enough — exactly the property a specialty subgraph dilutes.
 
-![RF feature importance across scopes](data/viz_feature_importance.png)
-
 A 2-layer GCN on a graph with average degree ~225 is also a plausible candidate for over-smoothing (Li et al. 2018), which would explain its scope-insensitivity through representation collapse rather than through scope itself.
 
 ## LLM follow-up: representation, not information
@@ -134,7 +118,7 @@ Same model, same task, comparable in-context information, dramatically different
 ddi-graph-llm/
 ├── README.md
 ├── requirements.txt
-├── data/                              # Dataset CSV (gitignored) + result figures
+├── data/                              # Dataset (gitignored)
 ├── notebooks/
 │   ├── 01_data_exploration.ipynb
 │   ├── 02_graph_features.ipynb
