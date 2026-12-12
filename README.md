@@ -17,6 +17,10 @@ This project tests one focused hypothesis:
 
 We construct four graph scopes (full, oncology, liquid cancer, solid cancer), compute 14 graph features (10 node-level + 4 pairwise) under a strict inductive evaluation protocol, and compare three model families: a feature-based **Random Forest**, a 2-layer **Graph Convolutional Network**, and three **LLM** conditions including a retrieval-augmented variant.
 
+<p align="center"><img src="figures/fig1_ddi_graph_schematic.png" width="420" alt="Schematic of the DDI graph"></p>
+
+*Figure 1. Schematic of the DDI graph: drugs are nodes, and directed edges encode the interaction type.*
+
 ## Dataset
 
 - **Source:** [Kaggle Drug-Drug Interactions](https://www.kaggle.com/datasets/mghobashy/drug-drug-interactions) (DrugBank-derived)
@@ -38,6 +42,10 @@ Place the downloaded CSV in `data/` as `drug_interactions.csv`.
 | Solid cancer  |    62  | ~14,400  | Solid-tumor drugs                          |
 
 Subgraph rule: edge $(u,v)$ included if $u \in S$ **or** $v \in S$ (inclusive — reflects realistic specialty deployment).
+
+![The four graph scopes](figures/fig2_graph_scopes.png)
+
+*Figure 2. The four graph scopes. Node color encodes drug category (red: liquid cancer, orange: solid cancer, blue: non-oncology); node size is proportional to degree. For legibility, the panels show induced subgraphs (edges kept only when both endpoints are in the target set), and the full-graph panel shows only the 60 highest-degree drugs; the experiments use the inclusive rule above.*
 
 ## Methodology
 
@@ -66,6 +74,10 @@ Subgraph rule: edge $(u,v)$ included if $u \in S$ **or** $v \in S$ (inclusive �
 | Solid     | 0.710      | [0.678, 0.845]    |
 
 Monotone in scope size — consistent with H₁.
+
+![Bootstrap distributions of RF macro-F1](figures/fig3_bootstrap_macro_f1.png)
+
+*Figure 3. 1,000-resample bootstrap distributions of test-set macro-F1 for the four scopes. Tight peaks indicate stable estimates; wide distributions indicate rare-class instability.*
 
 **Statistical tests on shared test pairs:**
 
@@ -118,6 +130,7 @@ Same model, same task, comparable in-context information, dramatically different
 ddi-graph-llm/
 ├── README.md
 ├── requirements.txt
+├── figures/                           # Figures from the paper
 ├── data/                              # Dataset (gitignored)
 ├── notebooks/
 │   ├── 01_data_exploration.ipynb
