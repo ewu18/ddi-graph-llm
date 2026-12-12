@@ -90,10 +90,6 @@ Monotone in scope size — consistent with H₁.
 
 **H₁ supported** for Full vs Oncology and Full vs Liquid. Full vs Solid: the macro-F1 gap is real but is driven by rare-class enrichment in Solid's full test set, not per-pair accuracy on shared pairs (both reach ~88%). Liquid vs Solid is underpowered (n=23 shared pairs).
 
-<p align="center"><img src="figures/fig4_label_distribution.png" width="560" alt="Interaction-type distribution across scopes"></p>
-
-*Figure 4. Interaction-type distribution across the four scopes. `adverse_effects` drops from 32% in the full graph to 8–13% in the oncology scopes, while `concentration` rises from 18% to 34–48%. This label shift confounds the scope effect on macro-F1.*
-
 ## Mechanism finding: scope effect is model-specific
 
 **GCN macro-F1 by scope (non-monotone):**
@@ -121,10 +117,6 @@ A separate LLM extension study tests whether graph information helps when delive
 | LLM-only (drug names, zero-shot)            | 0.219     |
 | LLM + raw graph features (text in prompt)   | 0.232     |
 | LLM + retrieved cases (RAG, K=5)            | **0.839** |
-
-<p align="center"><img src="figures/fig5_llm_conditions.png" width="560" alt="LLM macro-F1 across conditions"></p>
-
-*Figure 5. LLM macro-F1 across the three conditions, with the random baseline and the feature-based RF reference (0.926, dashed line).*
 
 The intermediate condition — passing the same 14 graph features that drive RF to 0.926, this time as text — improves macro-F1 only marginally over zero-shot. The retrieval condition, with no explicit feature vector but K=5 labeled analogues, reaches 0.839.
 
