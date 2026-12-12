@@ -17,6 +17,10 @@ This project tests one focused hypothesis:
 
 We construct four graph scopes (full, oncology, liquid cancer, solid cancer), compute 14 graph features (10 node-level + 4 pairwise) under a strict inductive evaluation protocol, and compare three model families: a feature-based **Random Forest**, a 2-layer **Graph Convolutional Network**, and three **LLM** conditions including a retrieval-augmented variant.
 
+<p align="center"><img src="figures/fig1_ddi_graph_schematic.png" width="420" alt="Schematic of the DDI graph"></p>
+
+*Figure 1. Schematic of the DDI graph: drugs are nodes, and directed edges encode the interaction type.*
+
 ## Dataset
 
 - **Source:** [Kaggle Drug-Drug Interactions](https://www.kaggle.com/datasets/mghobashy/drug-drug-interactions) (DrugBank-derived)
@@ -38,6 +42,10 @@ Place the downloaded CSV in `data/` as `drug_interactions.csv`.
 | Solid cancer  |    62  | ~14,400  | Solid-tumor drugs                          |
 
 Subgraph rule: edge $(u,v)$ included if $u \in S$ **or** $v \in S$ (inclusive — reflects realistic specialty deployment).
+
+![The four graph scopes](figures/fig2_graph_scopes.png)
+
+*Figure 2. The four graph scopes. Node color encodes drug category (red: liquid cancer, orange: solid cancer, blue: non-oncology); node size is proportional to degree. For legibility, the panels show induced subgraphs (edges kept only when both endpoints are in the target set), and the full-graph panel shows only the 60 highest-degree drugs; the experiments use the inclusive rule above.*
 
 ## Methodology
 
@@ -67,6 +75,10 @@ Subgraph rule: edge $(u,v)$ included if $u \in S$ **or** $v \in S$ (inclusive �
 
 Monotone in scope size — consistent with H₁.
 
+![Bootstrap distributions of RF macro-F1](figures/fig3_bootstrap_macro_f1.png)
+
+*Figure 3. 1,000-resample bootstrap distributions of test-set macro-F1 for the four scopes. Tight peaks indicate stable estimates; wide distributions indicate rare-class instability.*
+
 **Statistical tests on shared test pairs:**
 
 | Comparison           | Shared n | Δ pairwise acc. | p       | Sig.            |
@@ -77,6 +89,10 @@ Monotone in scope size — consistent with H₁.
 | Liquid vs Solid      |       23 |          −0.130 | 0.504   | n.s. (underpowered) |
 
 **H₁ supported** for Full vs Oncology and Full vs Liquid. Full vs Solid: the macro-F1 gap is real but is driven by rare-class enrichment in Solid's full test set, not per-pair accuracy on shared pairs (both reach ~88%). Liquid vs Solid is underpowered (n=23 shared pairs).
+
+<p align="center"><img src="figures/fig4_label_distribution.png" width="560" alt="Interaction-type distribution across scopes"></p>
+
+*Figure 4. Interaction-type distribution across the four scopes. `adverse_effects` drops from 32% in the full graph to 8–13% in the oncology scopes, while `concentration` rises from 18% to 34–48%. This label shift confounds the scope effect on macro-F1.*
 
 ## Mechanism finding: scope effect is model-specific
 
@@ -106,6 +122,10 @@ A separate LLM extension study tests whether graph information helps when delive
 | LLM + raw graph features (text in prompt)   | 0.232     |
 | LLM + retrieved cases (RAG, K=5)            | **0.839** |
 
+<p align="center"><img src="figures/fig5_llm_conditions.png" width="560" alt="LLM macro-F1 across conditions"></p>
+
+*Figure 5. LLM macro-F1 across the three conditions, with the random baseline and the feature-based RF reference (0.926, dashed line).*
+
 The intermediate condition — passing the same 14 graph features that drive RF to 0.926, this time as text — improves macro-F1 only marginally over zero-shot. The retrieval condition, with no explicit feature vector but K=5 labeled analogues, reaches 0.839.
 
 Same model, same task, comparable in-context information, dramatically different macro-F1 (0.232 → 0.839). We label this finding **"representation, not information"**: the LLM bottleneck is not lack of structural information but the form in which it's presented. Numerical feature vectors are not the input modality on which pretrained LLMs are well calibrated; labeled analogues are.
@@ -118,6 +138,7 @@ Same model, same task, comparable in-context information, dramatically different
 ddi-graph-llm/
 ├── README.md
 ├── requirements.txt
+├── figures/                           # Figures from the paper
 ├── data/                              # Dataset (gitignored)
 ├── notebooks/
 │   ├── 01_data_exploration.ipynb
